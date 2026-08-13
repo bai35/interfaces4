@@ -1,0 +1,169 @@
+<div class="page-container">
+
+  <div class="page-header">
+
+    <div>
+      <h2>
+        {{ modoEdicion ? 'Editar Estudiante' : 'Registrar Estudiante' }}
+      </h2>
+
+      <p class="subtitulo">
+        Completa la información del estudiante.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="card-form">
+
+    <div
+      class="alert alert-danger"
+      *ngIf="mensajeError">
+
+      {{ mensajeError }}
+
+    </div>
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="guardar()">
+
+      <div class="form-grid">
+
+        <!-- Nombres -->
+
+        <div class="form-field">
+
+          <label>Nombres</label>
+
+          <input
+            type="text"
+            formControlName="nombres"
+            placeholder="Ingrese los nombres"
+            [class.invalid]="campoInvalido('nombres')">
+
+          <small *ngIf="campoInvalido('nombres')" class="field-error">
+            Campo obligatorio
+          </small>
+
+        </div>
+
+        <!-- Apellidos -->
+
+        <div class="form-field">
+
+          <label>Apellidos</label>
+
+          <input
+            type="text"
+            formControlName="apellidos"
+            placeholder="Ingrese los apellidos"
+            [class.invalid]="campoInvalido('apellidos')">
+
+          <small *ngIf="campoInvalido('apellidos')" class="field-error">
+            Campo obligatorio
+          </small>
+
+        </div>
+
+        <!-- DNI -->
+
+        <div class="form-field">
+
+          <label>DNI</label>
+
+          <input
+            type="text"
+            maxlength="8"
+            formControlName="dni"
+            placeholder="12345678"
+            [class.invalid]="campoInvalido('dni')">
+
+          <small *ngIf="campoInvalido('dni')" class="field-error">
+            DNI inválido
+          </small>
+
+        </div>
+
+        <!-- Correo -->
+
+        <div class="form-field">
+
+          <label>Correo</label>
+
+          <input
+            type="email"
+            formControlName="correo"
+            placeholder="correo@instituto.edu.pe"
+            [class.invalid]="campoInvalido('correo')">
+
+          <small *ngIf="campoInvalido('correo')" class="field-error">
+            Correo inválido
+          </small>
+
+        </div>
+
+        <!-- Teléfono -->
+
+        <div class="form-field">
+
+          <label>Teléfono</label>
+
+          <input
+            type="text"
+            maxlength="9"
+            formControlName="telefono"
+            placeholder="987654321"
+            [class.invalid]="campoInvalido('telefono')">
+
+          <small *ngIf="campoInvalido('telefono')" class="field-error">
+            Teléfono inválido
+          </small>
+
+        </div>
+
+        <!-- Fecha -->
+
+        <div class="form-field">
+
+          <label>Fecha de nacimiento</label>
+
+          <input
+            type="date"
+            formControlName="fechaNacimiento"
+            [class.invalid]="campoInvalido('fechaNacimiento')">
+
+          <small *ngIf="campoInvalido('fechaNacimiento')" class="field-error">
+            Seleccione una fecha
+          </small>
+
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          class="btn btn-primary"
+          type="submit">
+
+          💾 {{ modoEdicion ? 'Guardar Cambios' : 'Registrar Estudiante' }}
+
+        </button>
+
+        <button
+          class="btn btn-outline-secondary"
+          type="button"
+          (click)="cancelar()">
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

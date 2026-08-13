@@ -1,0 +1,125 @@
+<div class="page-container">
+
+  <div class="page-header">
+
+    <div>
+      <h2>Registrar Matrícula</h2>
+      <p class="subtitulo">
+        Seleccione el estudiante y el curso para registrar la matrícula.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="card-form">
+
+    <div
+      class="alert alert-danger"
+      *ngIf="mensajeError">
+
+      {{ mensajeError }}
+
+    </div>
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="guardar()">
+
+      <div class="form-grid">
+
+        <!-- Estudiante -->
+
+        <div class="form-field">
+
+          <label>Estudiante</label>
+
+          <select
+            formControlName="estudianteId"
+            [class.invalid]="campoInvalido('estudianteId')">
+
+            <option value="">
+              -- Seleccione un estudiante --
+            </option>
+
+            <option
+              *ngFor="let e of estudiantes"
+              [value]="e.id">
+
+              {{ e.apellidos }}, {{ e.nombres }} - DNI: {{ e.dni }}
+
+            </option>
+
+          </select>
+
+          <small
+            class="field-error"
+            *ngIf="campoInvalido('estudianteId')">
+
+            Debe seleccionar un estudiante.
+
+          </small>
+
+        </div>
+
+        <!-- Curso -->
+
+        <div class="form-field">
+
+          <label>Curso</label>
+
+          <select
+            formControlName="cursoId"
+            [class.invalid]="campoInvalido('cursoId')">
+
+            <option value="">
+              -- Seleccione un curso --
+            </option>
+
+            <option
+              *ngFor="let c of cursos"
+              [value]="c.id">
+
+              {{ c.codigo }} - {{ c.nombre }}
+
+            </option>
+
+          </select>
+
+          <small
+            class="field-error"
+            *ngIf="campoInvalido('cursoId')">
+
+            Debe seleccionar un curso.
+
+          </small>
+
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn btn-primary">
+
+          📝 Registrar Matrícula
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="cancelar()">
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

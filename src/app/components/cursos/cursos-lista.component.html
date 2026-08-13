@@ -1,0 +1,95 @@
+<div class="page-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+
+    <div>
+      <h2>Gestión de Cursos</h2>
+      <p class="subtitulo">
+        Administra los cursos registrados en el sistema.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="irANuevo()">
+
+      📚 Nuevo Curso
+
+    </button>
+
+  </div>
+
+  <!-- Tarjetas resumen -->
+
+  <div class="resumen">
+
+    <div class="card-resumen">
+
+      <span class="icono">📚</span>
+
+      <h3>{{ cursos.length }}</h3>
+
+      <p>Cursos registrados</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">👨‍🏫</span>
+
+      <h3>{{ cursos.length }}</h3>
+
+      <p>Docentes asignados</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">🎓</span>
+
+      <h3>2026</h3>
+
+      <p>Periodo Académico</p>
+
+    </div>
+
+  </div>
+
+  <!-- Buscador -->
+
+  <div class="busqueda">
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="🔍 Buscar curso...">
+
+  </div>
+
+  <!-- Tabla -->
+
+  <div class="tabla-contenedor">
+
+    <app-tabla-generica
+      [columnas]="columnas"
+      [filas]="cursos"
+      mensajeVacio="No existen cursos registrados."
+      (editar)="onEditar($event)"
+      (eliminar)="onPedirEliminar($event)">
+    </app-tabla-generica>
+
+  </div>
+
+</div>
+
+<!-- Confirmación -->
+
+<app-confirm-dialog
+  [visible]="mostrarConfirmacion"
+  titulo="Eliminar curso"
+  [mensaje]="'¿Seguro que deseas eliminar el curso ' + (cursoAEliminar?.nombre ?? '') + '?'"
+  (confirmar)="onConfirmarEliminar()"
+  (cancelar)="cerrarConfirmacion()">
+</app-confirm-dialog>

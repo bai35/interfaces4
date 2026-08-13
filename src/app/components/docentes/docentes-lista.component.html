@@ -1,0 +1,95 @@
+<div class="page-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+
+    <div>
+      <h2>Gestión de Docentes</h2>
+      <p class="subtitulo">
+        Administra la información de los docentes registrados.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="irANuevo()">
+
+      ➕ Nuevo Docente
+
+    </button>
+
+  </div>
+
+  <!-- Tarjetas de resumen -->
+
+  <div class="resumen">
+
+    <div class="card-resumen">
+
+      <span class="icono">👨‍🏫</span>
+
+      <h3>{{ docentes.length }}</h3>
+
+      <p>Docentes registrados</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">📖</span>
+
+      <h3>12</h3>
+
+      <p>Especialidades</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">🏫</span>
+
+      <h3>2026</h3>
+
+      <p>Periodo Académico</p>
+
+    </div>
+
+  </div>
+
+  <!-- Buscador -->
+
+  <div class="busqueda">
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="🔍 Buscar docente...">
+
+  </div>
+
+  <!-- Tabla -->
+
+  <div class="tabla-contenedor">
+
+    <app-tabla-generica
+      [columnas]="columnas"
+      [filas]="docentes"
+      mensajeVacio="No existen docentes registrados."
+      (editar)="onEditar($event)"
+      (eliminar)="onPedirEliminar($event)">
+    </app-tabla-generica>
+
+  </div>
+
+</div>
+
+<!-- Confirmación -->
+
+<app-confirm-dialog
+  [visible]="mostrarConfirmacion"
+  titulo="Eliminar docente"
+  [mensaje]="'¿Seguro que deseas eliminar a ' + (docenteAEliminar?.nombres ?? '') + ' ' + (docenteAEliminar?.apellidos ?? '') + '?'"
+  (confirmar)="onConfirmarEliminar()"
+  (cancelar)="cerrarConfirmacion()">
+</app-confirm-dialog>

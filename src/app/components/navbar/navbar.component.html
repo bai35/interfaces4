@@ -1,0 +1,11 @@
+<nav class="navbar">
+  <a class="navbar-brand" routerLink="/inicio">
+    <span class="brand-icon">🎓</span>
+    <span>SGA - Gestión Académica</span>
+  </a>
+  <div class="navbar-user" *ngIf="auth.usuarioActual() as usuario">
+    <span class="user-badge" [class.invitado]="usuario.rol === 'invitado'">
+      {{ usuario.nombre }} ({{ usuario.rol }})
+    </span>
+  </div>
+</nav>

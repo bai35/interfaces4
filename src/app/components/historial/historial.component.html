@@ -1,0 +1,217 @@
+<div class="page-container">
+
+  <!-- Encabezado -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h2>Historial Académico</h2>
+
+      <p class="subtitulo">
+        Consulta el historial de cursos y notas de cada estudiante.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Selección -->
+
+  <div class="card-form">
+
+    <div class="form-field">
+
+      <label>Seleccionar estudiante</label>
+
+      <select
+        [(ngModel)]="estudianteSeleccionadoId"
+        (change)="onSeleccionarEstudiante()">
+
+        <option value="">
+          -- Seleccione un estudiante --
+        </option>
+
+        <option
+          *ngFor="let e of estudiantes"
+          [value]="e.id">
+
+          {{ e | nombreCompleto }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <ng-container *ngIf="estudianteSeleccionado">
+
+    <!-- Tarjetas -->
+
+    <div class="resumen">
+
+      <div class="card-resumen">
+
+        <span class="icono">📚</span>
+
+        <h3>{{ totalCursos }}</h3>
+
+        <p>Total Matrículas</p>
+
+      </div>
+
+      <div class="card-resumen">
+
+        <span class="icono">✅</span>
+
+        <h3>{{ cursosAprobados }}</h3>
+
+        <p>Cursos Aprobados</p>
+
+      </div>
+
+      <div class="card-resumen">
+
+        <span class="icono">📖</span>
+
+        <h3>{{ cursosEnCurso }}</h3>
+
+        <p>En Curso</p>
+
+      </div>
+
+      <div class="card-resumen">
+
+        <span class="icono">⭐</span>
+
+        <h3>{{ promedioGeneral }}</h3>
+
+        <p>Promedio General</p>
+
+      </div>
+
+    </div>
+
+    <!-- Tabla -->
+
+    <div class="tabla-contenedor">
+
+      <table class="table table-hover align-middle">
+
+        <thead>
+
+          <tr>
+
+            <th>Curso</th>
+
+            <th>Código</th>
+
+            <th>Créditos</th>
+
+            <th>Ciclo</th>
+
+            <th>Fecha</th>
+
+            <th>Estado</th>
+
+            <th>Nota</th>
+
+            <th>Resultado</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr
+            *ngFor="let r of registros"
+            [appEstadoFila]="r.matricula.estado">
+
+            <td>{{ r.curso?.nombre ?? '-' }}</td>
+
+            <td>{{ r.curso?.codigo ?? '-' }}</td>
+
+            <td>{{ r.curso?.creditos ?? '-' }}</td>
+
+            <td>{{ r.curso?.ciclo ?? '-' }}</td>
+
+            <td>{{ r.matricula.fechaMatricula | date:'dd/MM/yyyy' }}</td>
+
+            <td>
+
+              <span
+                class="badge"
+                [class.badge-success]="r.matricula.estado==='finalizada'"
+                [class.badge-warning]="r.matricula.estado==='activa'"
+                [class.badge-danger]="r.matricula.estado==='retirada'">
+
+                {{ r.matricula.estado | estadoMatricula }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              {{ r.matricula.nota | nota }}
+
+            </td>
+
+            <td>
+
+              <span
+                *ngIf="r.registro.estaAprobada()"
+                class="badge badge-success">
+
+                Aprobado
+
+              </span>
+
+              <span
+                *ngIf="r.registro.estaEnCurso()"
+                class="badge badge-warning">
+
+                En Curso
+
+              </span>
+
+              <span
+                *ngIf="r.registro.estaRetirada()"
+                class="badge badge-danger">
+
+                Retirado
+
+              </span>
+
+              <span
+                *ngIf="!r.registro.estaAprobada() && !r.registro.estaEnCurso() && !r.registro.estaRetirada()"
+                class="badge badge-danger">
+
+                Desaprobado
+
+              </span>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div
+      class="empty-state"
+      *ngIf="registros.length===0">
+
+      Este estudiante aún no tiene historial académico.
+
+    </div>
+
+  </ng-container>
+
+</div>

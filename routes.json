@@ -1,0 +1,7 @@
+{
+  "/users*": "/660/users$1",
+  "/cursos*": "/660/cursos$1",
+  "/docentes*": "/660/docentes$1",
+  "/estudiantes*": "/660/estudiantes$1",
+  "/matriculas*": "/660/matriculas$1"
+}

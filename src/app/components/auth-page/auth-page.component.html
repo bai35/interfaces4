@@ -1,0 +1,14 @@
+<div class="auth-page">
+  <div class="auth-split">
+    <app-login-form></app-login-form>
+    <div class="auth-divider" aria-hidden="true"></div>
+    <app-registro-form (registroExitoso)="onRegistroExitoso($event)"></app-registro-form>
+  </div>
+</div>
+
+<app-modal-exito
+  [visible]="mostrarModalExito"
+  titulo="¡Cuenta creada!"
+  [mensaje]="mensajeModalExito"
+  (cerrar)="cerrarModalExito()"
+></app-modal-exito>

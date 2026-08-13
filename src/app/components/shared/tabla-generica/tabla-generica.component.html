@@ -1,0 +1,27 @@
+<div class="table-wrapper" *ngIf="filas.length > 0">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th *ngFor="let columna of columnas">{{ columna.encabezado }}</th>
+        <th *ngIf="mostrarAcciones">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fila of filas">
+        <td *ngFor="let columna of columnas">{{ columna.valor(fila) }}</td>
+        <td *ngIf="mostrarAcciones">
+          <button type="button" class="btn btn-outline btn-sm" (click)="onEditar(fila)">
+            Editar
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" (click)="onEliminar(fila)" style="margin-left: 6px;">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="empty-state" *ngIf="filas.length === 0">
+  {{ mensajeVacio }}
+</div>

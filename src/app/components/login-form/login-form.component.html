@@ -1,0 +1,60 @@
+<div class="auth-card">
+  <div class="auth-brand">
+    <span class="brand-icon">🎓</span>
+    <span class="fw-bold">SGA</span>
+  </div>
+  <h2 class="auth-title">Iniciar sesión</h2>
+  <p class="auth-subtitle">Accede al Sistema de Gestión Académica</p>
+
+  <!-- Mensaje de bienvenida al loguearse -->
+  <div class="alert alert-success" *ngIf="nombreBienvenida">
+    ¡Bienvenido, {{ nombreBienvenida }}! Ingresando…
+  </div>
+
+  <div class="alert alert-danger" *ngIf="mensajeError">{{ mensajeError }}</div>
+
+  <form [formGroup]="form" (ngSubmit)="ingresar()" *ngIf="!nombreBienvenida">
+    <div class="form-field">
+      <label for="loginEmail">Correo</label>
+      <input
+        id="loginEmail"
+        type="email"
+        formControlName="email"
+        placeholder="admin@instituto.com"
+        [class.invalid]="f['email'].invalid && f['email'].touched"
+      />
+      <span class="field-error" *ngIf="f['email'].invalid && f['email'].touched">
+        Ingresa un correo válido.
+      </span>
+    </div>
+
+    <div class="form-field">
+      <label for="loginPassword">Contraseña</label>
+      <input
+        id="loginPassword"
+        type="password"
+        formControlName="password"
+        placeholder="••••••••"
+        [class.invalid]="f['password'].invalid && f['password'].touched"
+      />
+      <span class="field-error" *ngIf="f['password'].invalid && f['password'].touched">
+        La contraseña es obligatoria.
+      </span>
+    </div>
+
+    <button type="submit" class="btn btn-hero-primary w-100">Ingresar</button>
+  </form>
+
+  <button
+    type="button"
+    class="btn btn-guest w-100"
+    *ngIf="!nombreBienvenida"
+    (click)="entrarComoInvitado()"
+  >
+    Continuar como invitado (solo ver)
+  </button>
+
+  <p class="auth-hint" *ngIf="!nombreBienvenida">
+    Admin de prueba: <strong>admin&#64;instituto.com</strong> / <strong>admin123</strong>
+  </p>
+</div>

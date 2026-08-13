@@ -1,0 +1,17 @@
+<!-- Pantallas sin chrome: login, registro, inicio (tienen su propio encabezado) -->
+<ng-container *ngIf="ocultarChrome; else sistema">
+  <router-outlet></router-outlet>
+</ng-container>
+
+<!-- Sistema interno: navbar + sidebar -->
+<ng-template #sistema>
+  <app-navbar></app-navbar>
+
+  <div class="layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="contenido">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-template>

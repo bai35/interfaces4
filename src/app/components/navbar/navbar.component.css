@@ -1,0 +1,50 @@
+.navbar {
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.navbar-brand:hover {
+  text-decoration: none;
+  color: #fff;
+}
+
+.brand-icon {
+  font-size: 20px;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-badge {
+  font-size: 12px;
+  color: #d9e6f5;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.user-badge.invitado {
+  background-color: rgba(201, 128, 42, 0.25);
+  color: #f0d3ac;
+}

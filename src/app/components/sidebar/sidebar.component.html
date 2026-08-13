@@ -1,0 +1,41 @@
+<aside class="sidebar">
+  <h2 class="sidebar-title">
+    <span class="icon">🎓</span>
+    <span class="label">SGA Instituto</span>
+  </h2>
+
+  <nav class="sidebar-nav">
+    <a routerLink="/inicio" routerLinkActive="active" >
+      <span class="icon"></span><span class="label" >Regresar a Inicio</span>
+    </a>
+    <a routerLink="/estudiantes" routerLinkActive="active">
+      <span class="icon">👨‍🎓</span><span class="label">Estudiantes</span>
+    </a>
+    <a routerLink="/docentes" routerLinkActive="active">
+      <span class="icon">👨‍🏫</span><span class="label">Docentes</span>
+    </a>
+    <a routerLink="/cursos" routerLinkActive="active">
+      <span class="icon">📚</span><span class="label">Cursos</span>
+    </a>
+    <a routerLink="/matriculas" routerLinkActive="active">
+      <span class="icon">📝</span><span class="label">Matrículas</span>
+    </a>
+    <a routerLink="/historial" routerLinkActive="active">
+      <span class="icon">📋</span><span class="label">Historial</span>
+    </a>
+    <a *ngIf="esAdmin" routerLink="/usuarios" routerLinkActive="active">
+      <span class="icon">🛡️</span><span class="label">Usuarios</span>
+    </a>
+  </nav>
+
+  <hr />
+
+  <div class="sidebar-footer">
+    <span class="sidebar-disabled" title="Próximamente">
+      <span class="icon">⚙</span><span class="label">Configuración</span>
+    </span>
+    <button type="button" class="sidebar-logout" (click)="cerrarSesion()">
+      <span class="icon">🚪</span><span class="label">Cerrar sesión</span>
+    </button>
+  </div>
+</aside>

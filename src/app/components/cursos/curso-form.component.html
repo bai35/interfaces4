@@ -1,0 +1,196 @@
+<div class="page-container">
+
+  <div class="page-header">
+
+    <div>
+      <h2>
+        {{ modoEdicion ? 'Editar Curso' : 'Registrar Curso' }}
+      </h2>
+
+      <p class="subtitulo">
+        Complete la información del curso.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="card-form">
+
+    <div
+      class="alert alert-danger"
+      *ngIf="mensajeError">
+
+      {{ mensajeError }}
+
+    </div>
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="guardar()">
+
+      <div class="form-grid">
+
+        <!-- Nombre -->
+
+        <div class="form-field">
+
+          <label>Nombre del Curso</label>
+
+          <input
+            type="text"
+            formControlName="nombre"
+            placeholder="Programación Web con Angular"
+            [class.invalid]="campoInvalido('nombre')">
+
+          <small
+            class="field-error"
+            *ngIf="campoInvalido('nombre')">
+
+            Campo obligatorio
+
+          </small>
+
+        </div>
+
+        <!-- Código -->
+
+        <div class="form-field">
+
+          <label>Código</label>
+
+          <input
+            type="text"
+            formControlName="codigo"
+            placeholder="PWA-101"
+            [class.invalid]="campoInvalido('codigo')">
+
+          <small
+            class="field-error"
+            *ngIf="campoInvalido('codigo')">
+
+            Código obligatorio
+
+          </small>
+
+        </div>
+
+        <!-- Ciclo -->
+
+        <div class="form-field">
+
+          <label>Ciclo</label>
+
+          <input
+            type="text"
+            formControlName="ciclo"
+            placeholder="2026-I"
+            [class.invalid]="campoInvalido('ciclo')">
+
+          <small
+            class="field-error"
+            *ngIf="campoInvalido('ciclo')">
+
+            Campo obligatorio
+
+          </small>
+
+        </div>
+
+        <!-- Créditos -->
+
+        <div class="form-field">
+
+          <label>Créditos</label>
+
+          <input
+            type="number"
+            formControlName="creditos"
+            min="1"
+            max="10"
+            [class.invalid]="campoInvalido('creditos')">
+
+          <small
+            class="field-error"
+            *ngIf="campoInvalido('creditos')">
+
+            Entre 1 y 10 créditos
+
+          </small>
+
+        </div>
+
+        <!-- Cupo -->
+
+        <div class="form-field">
+
+          <label>Cupo Máximo</label>
+
+          <input
+            type="number"
+            formControlName="cupoMaximo"
+            min="1"
+            max="200"
+            [class.invalid]="campoInvalido('cupoMaximo')">
+
+          <small
+            class="field-error"
+            *ngIf="campoInvalido('cupoMaximo')">
+
+            Entre 1 y 200 estudiantes
+
+          </small>
+
+        </div>
+
+        <!-- Docente -->
+
+        <div class="form-field">
+
+          <label>Docente Asignado</label>
+
+          <select formControlName="docenteId">
+
+            <option [ngValue]="null">
+              -- Sin asignar --
+            </option>
+
+            <option
+              *ngFor="let d of docentes"
+              [value]="d.id">
+
+              {{ d.apellidos }}, {{ d.nombres }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn btn-primary">
+
+          📚 {{ modoEdicion ? 'Guardar Cambios' : 'Registrar Curso' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="cancelar()">
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

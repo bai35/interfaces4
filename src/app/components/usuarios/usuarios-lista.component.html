@@ -1,0 +1,90 @@
+<div class="page-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+
+    <div>
+      <h2>Gestión de Usuarios</h2>
+      <p class="subtitulo">
+        Administra las cuentas y roles de acceso al sistema.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="irANuevo()">
+
+      👤 Nuevo Usuario
+
+    </button>
+
+  </div>
+
+  <!-- Tarjetas resumen -->
+
+  <div class="resumen">
+
+    <div class="card-resumen">
+
+      <span class="icono">👥</span>
+
+      <h3>{{ usuarios.length }}</h3>
+
+      <p>Usuarios registrados</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">🛡️</span>
+
+      <h3>{{ totalAdmins() }}</h3>
+
+      <p>Administradores</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">🎓</span>
+
+      <h3>2026</h3>
+
+      <p>Periodo Académico</p>
+
+    </div>
+
+  </div>
+
+  <!-- Mensaje de error -->
+
+  <div class="alert alert-danger" *ngIf="mensajeError">
+    {{ mensajeError }}
+  </div>
+
+  <!-- Tabla -->
+
+  <div class="tabla-contenedor">
+
+    <app-tabla-generica
+      [columnas]="columnas"
+      [filas]="usuarios"
+      mensajeVacio="No existen usuarios registrados."
+      (editar)="onEditar($event)"
+      (eliminar)="onPedirEliminar($event)">
+    </app-tabla-generica>
+
+  </div>
+
+</div>
+
+<!-- Confirmación -->
+
+<app-confirm-dialog
+  [visible]="mostrarConfirmacion"
+  titulo="Eliminar usuario"
+  [mensaje]="'¿Seguro que deseas eliminar al usuario ' + (usuarioAEliminar?.nombre ?? '') + '? Esta acción no se puede deshacer.'"
+  (confirmar)="onConfirmarEliminar()"
+  (cancelar)="cerrarConfirmacion()">
+</app-confirm-dialog>

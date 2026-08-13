@@ -1,0 +1,121 @@
+<div class="page-container">
+
+  <div class="page-header">
+
+    <div>
+      <h2>Editar Usuario</h2>
+
+      <p class="subtitulo">
+        Actualiza el nombre y el rol de acceso de la cuenta.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="card-form">
+
+    <div
+      class="alert alert-danger"
+      *ngIf="mensajeError">
+
+      {{ mensajeError }}
+
+    </div>
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="guardar()"
+      *ngIf="usuario">
+
+      <div class="form-grid">
+
+        <!-- Correo (solo lectura) -->
+
+        <div class="form-field">
+
+          <label>Correo electrónico</label>
+
+          <input
+            type="email"
+            [value]="usuario.email"
+            disabled>
+
+          <small class="field-error" style="color:#888;">
+            El correo no se puede modificar desde este panel.
+          </small>
+
+        </div>
+
+        <!-- Nombre -->
+
+        <div class="form-field">
+
+          <label>Nombre</label>
+
+          <input
+            type="text"
+            formControlName="nombre"
+            placeholder="Nombre completo"
+            [class.invalid]="campoInvalido('nombre')">
+
+          <small
+            class="field-error"
+            *ngIf="campoInvalido('nombre')">
+
+            Campo obligatorio
+
+          </small>
+
+        </div>
+
+        <!-- Rol -->
+
+        <div class="form-field">
+
+          <label>Rol</label>
+
+          <select formControlName="rol">
+            <option value="admin">Administrador</option>
+            <option value="usuario">Usuario</option>
+            <option value="invitado">Invitado</option>
+          </select>
+
+          <small
+            class="field-error"
+            *ngIf="esUsuarioActual"
+            style="color:#888;">
+
+            No puedes cambiar tu propio rol.
+
+          </small>
+
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn btn-primary">
+
+          💾 Guardar Cambios
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="cancelar()">
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

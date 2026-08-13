@@ -1,0 +1,10 @@
+<div class="overlay" *ngIf="visible">
+  <div class="dialog card">
+    <h3>{{ titulo }}</h3>
+    <p>{{ mensaje }}</p>
+    <div class="form-actions">
+      <button type="button" class="btn btn-outline" (click)="onCancelar()">Cancelar</button>
+      <button type="button" class="btn btn-danger" (click)="onConfirmar()">Eliminar</button>
+    </div>
+  </div>
+</div>

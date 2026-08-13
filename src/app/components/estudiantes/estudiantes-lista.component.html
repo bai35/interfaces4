@@ -1,0 +1,86 @@
+<div class="page-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+
+    <div>
+      <h2>Gestión de Estudiantes</h2>
+      <p class="subtitulo">
+        Administra la información de los estudiantes registrados.
+      </p>
+    </div>
+
+    <button type="button" class="btn btn-primary" *ngIf="auth.puedeEscribir()" (click)="irANuevo()">+ Registrar estudiante</button>
+
+  </div>
+
+  <!-- Tarjetas resumen -->
+  <div class="resumen">
+
+    <div class="card-resumen">
+
+      <span class="icono">👨‍🎓</span>
+
+      <h3>{{ estudiantes.length }}</h3>
+
+      <p>Estudiantes registrados</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">📚</span>
+
+      <h3>8</h3>
+
+      <p>Carreras</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">🎓</span>
+
+      <h3>2026</h3>
+
+      <p>Periodo Académico</p>
+
+    </div>
+
+  </div>
+
+  <!-- Buscador -->
+  <div class="busqueda">
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="🔍 Buscar estudiante...">
+
+  </div>
+
+  <!-- Tabla -->
+  <div class="tabla-contenedor">
+
+    <app-tabla-generica
+      [columnas]="columnas"
+      [filas]="estudiantes"
+      [mostrarAcciones]="auth.puedeEscribir()"
+      mensajeVacio="No existen estudiantes registrados."
+      (editar)="onEditar($event)"
+      (eliminar)="onPedirEliminar($event)">
+    </app-tabla-generica>
+
+  </div>
+
+</div>
+
+<!-- Confirmación -->
+
+<app-confirm-dialog
+  [visible]="mostrarConfirmacion"
+  titulo="Eliminar estudiante"
+  [mensaje]="'¿Seguro que deseas eliminar a ' + (estudianteAEliminar?.nombres ?? '') + ' ' + (estudianteAEliminar?.apellidos ?? '') + '?'"
+  (confirmar)="onConfirmarEliminar()"
+  (cancelar)="cerrarConfirmacion()">
+</app-confirm-dialog>

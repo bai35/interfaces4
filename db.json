@@ -1,0 +1,80 @@
+{
+  "users": [
+    {
+      "email": "manolo@ejemplo.com",
+      "password": "$2a$10$UaXjvFEGjK1xFzCpbd0fKOKxrH3FATrtd5McFoMPYRb1DeBC.QDtq",
+      "nombre": "manolo",
+      "rol": "usuario",
+      "id": "kT5Q1zU"
+    },
+    {
+      "id": "admin-001",
+      "nombre": "Administrador",
+      "email": "admin@instituto.com",
+      "password": "$2a$10$B0ijqCmStou/x8gQhEzybugBhmo/qkeLUBwcfq35zw4p4./5VL9Y2",
+      "rol": "admin",
+      "fechaRegistro": "2026-08-13T02:35:55.124Z"
+    }
+  ],
+  "cursos": [
+    {
+      "id": "curso-001",
+      "nombre": "Programación Web con Angular",
+      "codigo": "PWA-101",
+      "creditos": 4,
+      "ciclo": "2026-I",
+      "cupoMaximo": 30
+    },
+    {
+      "id": "curso-002",
+      "nombre": "Base de Datos Relacionales",
+      "codigo": "BDR-102",
+      "creditos": 3,
+      "ciclo": "2026-I",
+      "cupoMaximo": 25
+    }
+  ],
+  "docentes": [
+    {
+      "id": "docente-001",
+      "nombres": "Carlos",
+      "apellidos": "Fernández Ríos",
+      "dni": "40456789",
+      "correo": "carlos.fernandez@instituto.edu.pe",
+      "especialidad": "Desarrollo Web",
+      "fechaRegistro": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "docente-002",
+      "nombres": "Lucía",
+      "apellidos": "Salazar Vega",
+      "dni": "41567890",
+      "correo": "lucia.salazar@instituto.edu.pe",
+      "especialidad": "Bases de Datos",
+      "fechaRegistro": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "estudiantes": [
+    {
+      "id": "estudiante-001",
+      "nombres": "Valentina",
+      "apellidos": "Rojas Mendoza",
+      "dni": "70123456",
+      "correo": "valentina.rojas@instituto.edu.pe",
+      "telefono": "987654321",
+      "fechaNacimiento": "2004-03-12",
+      "fechaRegistro": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "estudiante-002",
+      "nombres": "Mateo",
+      "apellidos": "Quispe Huamán",
+      "dni": "71234567",
+      "correo": "mateo.quispe@instituto.edu.pe",
+      "telefono": "976543210",
+      "fechaNacimiento": "2003-11-05",
+      "fechaRegistro": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "matriculas": []
+}

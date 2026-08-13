@@ -1,0 +1,392 @@
+/* ============ Header ============ */
+.home-header {
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  min-height: 56px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+.brand-icon {
+  font-size: 20px;
+}
+
+.home-brand {
+  font-size: 17px;
+}
+
+.home-nav {
+  list-style: none;
+  padding: 0;
+}
+
+.home-nav a {
+  color: #e7eaf0;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.home-nav a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.btn-login {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.btn-login:hover {
+  background-color: var(--color-primary-light);
+  color: #fff;
+}
+
+/* ============ Contenedor con scroll-snap ============ */
+.snap-container {
+  height: 100vh;
+  height: 100svh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding-top: 56px; /* deja lugar al header fijo */
+  margin-top: 0px;
+  
+}
+
+.frame-section {
+  min-height: calc(100vh - 56px);
+  min-height: calc(100svh - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 0px;
+  margin-top: 0px;
+  position: relative;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+/* ============ Frame 1: Hero ============ */
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.hero-text {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  max-width: 460px;
+}
+
+.btn-hero-primary,
+.btn-hero-secondary {
+  border-radius: 999px;
+  padding: 10px 26px;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+}
+
+.btn-hero-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-hero-primary:hover {
+  background-color: var(--color-primary-light);
+  color: #fff;
+}
+
+.btn-hero-secondary {
+  background-color: var(--color-primary);
+  color: #fff;
+  opacity: 0.92;
+  cursor: pointer;
+}
+
+.btn-hero-secondary:hover {
+  background-color: var(--color-primary-light);
+  color: #fff;
+}
+
+.hero-illustration {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  animation: rebote 1.6s infinite;
+}
+
+@keyframes rebote {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* ============ Frame 2: Accesos rápidos ============ */
+.frame-title {
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.access-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  text-decoration: none;
+  background-color: #eceef1;
+  border-radius: 14px;
+  padding: 24px 16px;
+  min-height: 140px;
+  color: var(--color-text);
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.access-card h5 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.access-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+
+
+/* ============ Frame 3 y 4: Bandas informativas ============ */
+.band {
+  background-color: var(--color-band);
+  color: #fff;
+}
+
+.band-alt {
+  background-color: var(--color-band-dark);
+}
+
+.band-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.band-subtitle {
+  font-size: 14px;
+  color: #efe6ea;
+  max-width: 480px;
+}
+
+.institucion-card {
+  background-color: #fff;
+  color: var(--color-text);
+  border-radius: 10px;
+  padding: 12px 8px;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 48px;
+}
+
+/* ============ Tarjetas de vista previa ============ */
+.preview-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.preview-card-header {
+  height: 8px;
+  width: 40%;
+  background-color: var(--color-primary);
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.preview-card-line {
+  height: 6px;
+  width: 90%;
+  background-color: var(--color-border);
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+
+.preview-card-line.short {
+  width: 60%;
+}
+
+.preview-card-badge {
+  height: 16px;
+  width: 30%;
+  background-color: var(--color-accent);
+  opacity: 0.7;
+  border-radius: 3px;
+  margin: 10px 0;
+}
+
+.preview-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 6px 0 0;
+  color: var(--color-text);
+}
+
+@media (max-width: 767px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+}
+/* ================= DASHBOARD ================= */
+
+.dashboard {
+  background: #f4f7fc;
+  padding: 70px 0;
+}
+
+.dashboard h2 {
+  color: #1747e0;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+.card-dashboard {
+  background: #ffffff;
+  border-radius: 18px;
+  padding-bottom: 3px;
+  padding-top: 3px;
+  padding-left: -5px;
+  padding-right: -5px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  transition: .3s;
+  width: 260px;
+}
+
+.card-dashboard:hover {
+  transform: translateY(-6px);
+}
+
+
+
+.card-dashboard h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 50px;
+}
+
+.card-dashboard p {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #fff;
+  font-size: 30px;
+}
+
+.dashboard-info {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+.actividad,
+.resumen {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.actividad h3,
+.resumen h3 {
+  color: #1747e0;
+  margin-bottom: 20px;
+}
+
+.actividad ul {
+  padding-left: 20px;
+}
+
+.actividad li {
+  margin-bottom: 12px;
+}
+
+progress {
+  width: 100%;
+  height: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 992px) {
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .dashboard-info {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 576px) {
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+.cuadro1 {
+    min-height: 170px;
+	max-height: 190px;
+	max-width: 250px;
+	min-width: 230px;
+	z-index: 1;
+	border-radius: 10px;
+	margin-bottom : 0px;
+}
+
+.cuadrot {
+	z-index: 2;
+}
+
+.icono {
+	display: grid;
+	align-items: center; 
+    justify-items: center; 
+    overflow: hidden;
+    position: relative;
+}
+
+.icono > * {
+	grid-area: 1/1;
+}

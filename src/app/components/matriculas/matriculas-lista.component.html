@@ -1,0 +1,231 @@
+<div class="page-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+
+    <div>
+      <h2>Gestión de Matrículas</h2>
+      <p class="subtitulo">
+        Administra las matrículas de los estudiantes.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="irANueva()">
+
+      📝 Nueva Matrícula
+
+    </button>
+
+  </div>
+
+  <!-- Tarjetas -->
+
+  <div class="resumen">
+
+    <div class="card-resumen">
+
+      <span class="icono">📝</span>
+
+      <h3>{{ filas.length }}</h3>
+
+      <p>Matrículas registradas</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">📚</span>
+
+      <h3>{{ filas.length }}</h3>
+
+      <p>Cursos matriculados</p>
+
+    </div>
+
+    <div class="card-resumen">
+
+      <span class="icono">🎓</span>
+
+      <h3>2026</h3>
+
+      <p>Periodo Académico</p>
+
+    </div>
+
+  </div>
+
+  <!-- Panel editar -->
+
+  <div class="card-form" *ngIf="matriculaEnEdicion">
+
+    <h3>Actualizar Estado</h3>
+
+    <p class="subtitulo">
+      {{ matriculaEnEdicion.nombreEstudiante }}
+      -
+      {{ matriculaEnEdicion.nombreCurso }}
+    </p>
+
+    <div class="form-grid">
+
+      <div class="form-field">
+
+        <label>Estado</label>
+
+        <select [(ngModel)]="nuevoEstado">
+
+          <option value="activa">En curso</option>
+
+          <option value="finalizada">Finalizada</option>
+
+          <option value="retirada">Retirada</option>
+
+        </select>
+
+      </div>
+
+      <div
+        class="form-field"
+        *ngIf="nuevoEstado === 'finalizada'">
+
+        <label>Nota</label>
+
+        <input
+          type="number"
+          [(ngModel)]="nuevaNota"
+          min="0"
+          max="20"
+          step="0.5">
+
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        class="btn btn-primary"
+        (click)="guardarCambioEstado()">
+
+        Guardar
+
+      </button>
+
+      <button
+        class="btn btn-outline-secondary"
+        (click)="cancelarEdicionEstado()">
+
+        Cancelar
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Tabla -->
+
+  <div class="tabla-contenedor">
+
+    <table class="table table-hover align-middle">
+
+      <thead>
+
+        <tr>
+
+          <th>Estudiante</th>
+
+          <th>Curso</th>
+
+          <th>Fecha</th>
+
+          <th>Estado</th>
+
+          <th>Nota</th>
+
+          <th>Acciones</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="let fila of filas"
+          [appEstadoFila]="fila.matricula.estado">
+
+          <td>{{ fila.nombreEstudiante }}</td>
+
+          <td>{{ fila.nombreCurso }}</td>
+
+          <td>{{ fila.matricula.fechaMatricula | date:'dd/MM/yyyy' }}</td>
+
+          <td>
+
+            <span
+              class="badge"
+              [class.badge-success]="fila.matricula.estado==='finalizada'"
+              [class.badge-warning]="fila.matricula.estado==='activa'"
+              [class.badge-danger]="fila.matricula.estado==='retirada'">
+
+              {{ fila.matricula.estado | estadoMatricula }}
+
+            </span>
+
+          </td>
+
+          <td>
+
+            {{ fila.matricula.nota | nota }}
+
+          </td>
+
+          <td>
+
+            <button
+              class="btn btn-outline-primary btn-sm"
+              (click)="abrirEdicionEstado(fila)">
+
+              Editar
+
+            </button>
+
+            <button
+              class="btn btn-danger btn-sm ms-2"
+              (click)="onPedirEliminar(fila)">
+
+              Eliminar
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div
+    class="empty-state"
+    *appVacio="filas">
+
+    No existen matrículas registradas.
+
+  </div>
+
+</div>
+
+<app-confirm-dialog
+  [visible]="mostrarConfirmacion"
+  titulo="Eliminar matrícula"
+  mensaje="¿Seguro que deseas eliminar esta matrícula?"
+  (confirmar)="onConfirmarEliminar()"
+  (cancelar)="cerrarConfirmacion()">
+</app-confirm-dialog>

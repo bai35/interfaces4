@@ -1,0 +1,18 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.contenido {
+  margin-left: 240px;
+  width: 100%;
+  padding: 25px;
+}
+
+@media (max-width: 768px) {
+  .contenido {
+    margin-left: 64px;
+    padding: 16px;
+  }
+}
